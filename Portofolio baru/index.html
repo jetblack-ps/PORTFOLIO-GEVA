@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geva | Creative IT Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --accent: #8b5cf6;
+            --dark-bg: #020617;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism & Effects */
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 40%),
+                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 40%),
+                radial-gradient(at 50% 50%, rgba(15, 23, 42, 1) 0px, transparent 80%);
+        }
+
+        /* Marquee Animation for Skills */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        /* Card Animations */
+        .card-glow {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-glow:hover {
+            transform: translateY(-10px);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        .service-card:hover .icon-box {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--primary);
+            color: white;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="bg-mesh">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-6 px-6">
+        <div class="max-w-5xl mx-auto glass rounded-3xl px-8 py-4 flex justify-between items-center border-white/10">
+            <div class="text-xl font-black tracking-tighter flex items-center gap-2 cursor-pointer">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-xs text-white">G</div>
+                <span class="hidden sm:inline">Geva Oslanafdel<span class="text-blue-500">.</span></span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                <a href="#home" class="hover:text-white transition">Home</a>
+                <a href="#about" class="hover:text-white transition">Expertise</a>
+                <a href="#projects" class="hover:text-white transition">Projects</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://instagram.com/oslannnn" target="_blank" class="w-9 h-9 flex items-center justify-center glass rounded-xl hover:text-pink-500 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="min-h-screen flex items-center px-6 pt-20 overflow-hidden">
+        <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <div class="inline-flex items-center gap-3 bg-blue-500/10 border border-blue-500/20 px-4 py-2 rounded-full mb-8">
+                    <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-black uppercase tracking-[0.3em] text-blue-400">Available for hire</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter mb-8">
+                    Digital <br> <span class="text-gradient">Architect.</span>
+                </h1>
+                <p class="text-slate-400 text-lg max-w-lg mb-10 leading-relaxed">
+                    Membangun jembatan antara infrastruktur jaringan yang kokoh dan desain digital yang estetis. Alumni Cyber Media dengan spesialisasi IT Modern.
+                </p>
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="#projects" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-xl shadow-blue-600/20 flex items-center gap-3 group">
+                        Explore Work
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                    <div class="flex items-center gap-4 text-slate-500">
+                        <div class="h-[1px] w-12 bg-slate-800"></div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest">Scroll to discover</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Stats Box -->
+            <div class="relative hidden lg:block" data-aos="zoom-in">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-blue-600/20 rounded-full blur-3xl animate-pulse"></div>
+                <div class="relative glass rounded-[4rem] p-10 border-white/10 z-10 animate-float">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-4xl font-black text-blue-500 mb-1">2+</div>
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Years Experience</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-black text-purple-500 mb-1">15+</div>
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Projects Done</div>
+                        </div>
+                        <div class="col-span-2 p-6 bg-white/5 rounded-3xl border border-white/10">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold">C</div>
+                                <div>
+                                    <div class="text-xs font-bold">Cyber Media Academy</div>
+                                    <div class="text-[9px] text-slate-500 uppercase">Educational Background</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-slate-400 leading-relaxed italic">
+                                "Menguasai fundamental IT untuk solusi masa depan."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Marquee -->
+    <div class="py-12 glass border-y border-white/5 overflow-hidden">
+        <div class="animate-marquee whitespace-nowrap flex gap-16 items-center">
+            <!-- Repeated Content for seamless loop -->
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">Cisco</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">Mikrotik</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">Tailwind CSS</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">React JS</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">Network Security</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">UI/UX Design</span>
+            <!-- Repeat -->
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">Cisco</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">Mikrotik</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">Tailwind CSS</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">React JS</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">Network Security</span>
+            <span class="text-2xl font-black text-slate-700 uppercase tracking-tighter">UI/UX Design</span>
+        </div>
+    </div>
+
+    <!-- Expertise -->
+    <section id="about" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-sm font-black uppercase tracking-[0.4em] text-blue-500 mb-4">Core Skills</h2>
+                <h3 class="text-4xl md:text-5xl font-black tracking-tight">Apa Yang Saya <span class="text-gradient">Kuasai.</span></h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card glass p-10 rounded-[3rem] border-white/5 card-glow group" data-aos="fade-up">
+                    <div class="icon-box w-14 h-14 bg-slate-900 rounded-2xl flex items-center justify-center mb-8 transition-all duration-500 border border-white/10 text-blue-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 117.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.257-3.905 14.162 0M1.393 8.939c5.857-5.857 15.355-5.857 21.213 0"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Network Architecture</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Merancang topologi jaringan skala menengah hingga besar dengan standar industri Cisco & Mikrotik.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[9px] px-3 py-1 bg-blue-500/10 rounded-full border border-blue-500/20 text-blue-400">CCNA Knowledge</span>
+                        <span class="text-[9px] px-3 py-1 bg-blue-500/10 rounded-full border border-blue-500/20 text-blue-400">Mikrotik</span>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card glass p-10 rounded-[3rem] border-white/5 card-glow group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-box w-14 h-14 bg-slate-900 rounded-2xl flex items-center justify-center mb-8 transition-all duration-500 border border-white/10 text-purple-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Frontend Engineering</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Mengubah desain pixel-perfect menjadi website fungsional yang cepat dan responsif.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[9px] px-3 py-1 bg-purple-500/10 rounded-full border border-purple-500/20 text-purple-400">React</span>
+                        <span class="text-[9px] px-3 py-1 bg-purple-500/10 rounded-full border border-purple-500/20 text-purple-400">Tailwind</span>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card glass p-10 rounded-[3rem] border-white/5 card-glow group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon-box w-14 h-14 bg-slate-900 rounded-2xl flex items-center justify-center mb-8 transition-all duration-500 border border-white/10 text-pink-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Server & Security</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Konfigurasi Linux Server dan pengamanan data dari serangan DDoS maupun brute-force.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[9px] px-3 py-1 bg-pink-500/10 rounded-full border border-pink-500/20 text-pink-400">Linux</span>
+                        <span class="text-[9px] px-3 py-1 bg-pink-500/10 rounded-full border border-pink-500/20 text-pink-400">CyberSec</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-32 px-6 bg-slate-950/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <h2 class="text-sm font-black uppercase tracking-[0.4em] text-blue-500 mb-4">Portfolio</h2>
+                    <h3 class="text-4xl font-black tracking-tight italic">Hasil <span class="text-gradient">Karya.</span></h3>
+                </div>
+                <p class="text-slate-500 text-sm max-w-xs border-l-2 border-blue-600 pl-4">Proyek terpilih yang menunjukkan kemampuan teknis dan pemecahan masalah.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Project 1 -->
+                <div class="group relative glass p-6 rounded-[3.5rem] border-white/5 overflow-hidden card-glow" data-aos="fade-up">
+                    <div class="h-80 w-full rounded-[2.5rem] overflow-hidden mb-8 relative">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                        <div class="absolute inset-0 bg-blue-600/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-white text-black px-6 py-2 rounded-full font-bold text-xs">View Case Study</span>
+                        </div>
+                    </div>
+                    <div class="px-4">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-2xl font-black">Nexus Core Network</h4>
+                            <span class="text-[10px] font-bold px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full italic">Ongoing</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-8 leading-relaxed">Pembangunan backbone jaringan untuk gedung bertingkat dengan redundansi tinggi menggunakan Mikrotik & Cisco.</p>
+                        <div class="flex items-center gap-2">
+                             <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[10px]">HTML</div>
+                             <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[10px]">JS</div>
+                             <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[10px]">NET</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative glass p-6 rounded-[3.5rem] border-white/5 overflow-hidden card-glow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-80 w-full rounded-[2.5rem] overflow-hidden mb-8 relative">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                        <div class="absolute inset-0 bg-purple-600/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                             <span class="bg-white text-black px-6 py-2 rounded-full font-bold text-xs">Live Preview</span>
+                        </div>
+                    </div>
+                    <div class="px-4">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-2xl font-black">Cyber Media Portal</h4>
+                            <span class="text-[10px] font-bold px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full italic">Completed</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-8 leading-relaxed">Sistem manajemen informasi alumni berbasis web dengan antarmuka futuristik dan performa yang dioptimalkan.</p>
+                        <div class="flex items-center gap-2">
+                             <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[10px]">PHP</div>
+                             <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[10px]">SQL</div>
+                             <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[10px]">CSS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-32 px-6">
+        <div class="max-w-5xl mx-auto glass p-12 md:p-20 rounded-[4rem] border-white/5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 blur-[100px] -z-10"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-600/10 blur-[100px] -z-10"></div>
+            
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div data-aos="fade-right">
+                    <h2 class="text-5xl font-black mb-8 leading-tight">Mari Bicara <br><span class="text-gradient">Masa Depan.</span></h2>
+                    <p class="text-slate-400 mb-10 text-lg">Punya proyek menarik atau butuh bantuan infrastruktur IT? Saya siap membantu mewujudkannya.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 glass rounded-2xl flex items-center justify-center group-hover:bg-blue-600 transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="2"></path></svg>
+                            </div>
+                            <span class="font-bold text-sm">gevarajinbelajar@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 glass rounded-2xl flex items-center justify-center group-hover:bg-purple-600 transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-width="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2"></path></svg>
+                            </div>
+                            <span class="font-bold text-sm">Jakarta, Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left" class="relative">
+                    <form id="contactForm" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Full Name" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm focus:border-blue-500 transition-all outline-none">
+                            <input type="email" placeholder="Email Address" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm focus:border-blue-500 transition-all outline-none">
+                        </div>
+                        <textarea rows="5" placeholder="Project details..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm focus:border-blue-500 transition-all outline-none resize-none"></textarea>
+                        <button type="button" onclick="sendMessage()" class="w-full bg-white text-slate-950 font-black py-5 rounded-2xl hover:scale-[1.02] active:scale-95 transition shadow-2xl uppercase tracking-widest text-xs">
+                            Kirim Pesan
+                        </button>
+                    </form>
+                    
+                    <div id="successMessage" class="hidden absolute inset-0 glass backdrop-blur-3xl z-20 flex flex-col items-center justify-center text-center p-10 rounded-[4rem]">
+                        <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mb-6 animate-bounce">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        </div>
+                        <h3 class="text-3xl font-black mb-2">Terkirim!</h3>
+                        <p class="text-slate-400 mb-8">Pesan Anda telah sampai. Saya akan membalas secepat mungkin.</p>
+                        <button onclick="resetForm()" class="text-blue-500 font-bold hover:underline">Kirim lagi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 bg-black">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-black mb-4">Geva<span class="text-blue-500">.</span></div>
+                    <p class="text-slate-500 text-sm italic">"Precision in Logic, Art in Design."</p>
+                </div>
+                <div class="flex gap-8">
+                    <a href="https://instagram.com/oslannnn" target="_blank" class="text-slate-400 hover:text-white transition text-[10px] font-bold uppercase tracking-widest">Instagram</a>
+                    <a href="https://tiktok.com/@_lannn0" target="_blank" class="text-slate-400 hover:text-white transition text-[10px] font-bold uppercase tracking-widest">TikTok</a>
+                    <a href="#" class="text-slate-400 hover:text-white transition text-[10px] font-bold uppercase tracking-widest">LinkedIn</a>
+                </div>
+            </div>
+            <div class="mt-20 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
+                <p class="text-[9px] text-slate-600 uppercase tracking-[0.4em] font-bold">© 2024 GEVA OSLANAFDEL · CYBER MEDIA ALUMNI</p>
+                <div class="flex gap-6 text-[9px] text-slate-600 font-bold">
+                    <span>DESIGNED BY GEVA</span>
+                    <span class="text-blue-500">INDONESIA</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/YOUR_NUMBER" target="_blank" class="fixed bottom-8 right-8 w-14 h-14 bg-green-500 rounded-2xl flex items-center justify-center shadow-2xl shadow-green-500/20 hover:scale-110 transition z-50">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ 
+            duration: 1000, 
+            once: true, 
+            easing: 'ease-out-expo',
+            offset: 100
+        });
+
+        function sendMessage() {
+            // Animasi loading sederhana sebelum sukses
+            const btn = document.querySelector('#contactForm button');
+            const originalText = btn.innerText;
+            btn.innerText = 'SENDING...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const successMsg = document.getElementById('successMessage');
+                successMsg.classList.remove('hidden');
+                successMsg.style.display = 'flex';
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        function resetForm() {
+            const successMsg = document.getElementById('successMessage');
+            const form = document.getElementById('contactForm');
+            successMsg.classList.add('hidden');
+            successMsg.style.display = 'none';
+            form.reset();
+        }
+
+        // Smooth reveal for sections
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.top = '10px';
+                nav.querySelector('div').style.padding = '12px 24px';
+            } else {
+                nav.style.top = '24px';
+                nav.querySelector('div').style.padding = '16px 32px';
+            }
+        });
+    </script>
+</body>
+</html>
